@@ -52,6 +52,40 @@
 
 所有判断的第一步都是**收集最少必要信息**：账号用了多久、提示原文、近 7 天加人/群发/登录地变化、是否一机多号、是否被投诉/已申诉。不索取密码、验证码、支付密码。
 
+## 技能矩阵（wechat-* 运营技能系列）
+
+本仓库同时收录面向个人微信号 / 个微运营者的 27 个运营技能包（位于 `skills/` 目录，每个含完整 SKILL.md），可与主技能一同安装：
+
+| 技能 | 一句话说明 |
+| --- | --- |
+| `wechat-account-appeal` | 面向个人微信号/个微运营者的账号申诉与限流自救 Skill。 |
+| `wechat-ad-lead-ops` | 面向个人微信号/个微运营者的广告线索承接与素材合规 Skill。 |
+| `wechat-booking-service` | 面向个人微信号/个微运营者的预约到店与履约回访 Skill。 |
+| `wechat-broadcast-orchestrator` | 面向个人微信号/个微运营者的群发与触达编排 Skill。 |
+| `wechat-campaign-kit` | 面向个人微信号/个微运营者的活动策划与复盘 Skill。 |
+| `wechat-channel-select` | 面向个人微信号/个微运营者的企微选型与接入顾问 Skill。 |
+| `wechat-chat-ai-assist` | 面向个人微信号/个微运营者的会话提效与 AI 辅助回复 Skill。 |
+| `wechat-chat-archive` | 面向个人微信号/个微运营者的聊天记录备份与恢复 Skill。 |
+| `wechat-chat-audit` | 面向个人微信号/个微运营者的会话质检与合规审计 Skill。 |
+| `wechat-contact-governance` | 面向个人微信号/个微运营者的好友治理与沉默唤醒 Skill。 |
+| `wechat-content-engine` | 面向个人微信号/个微运营者的内容选题与归因复盘 Skill。 |
+| `wechat-content-library` | 面向个人微信号/个微运营者的素材库与产品知识库 Skill。 |
+| `wechat-customer-profile` | 面向个人微信号/个微运营者的客户标签与分层运营 Skill。 |
+| `wechat-deal-copilot` | 面向个人微信号/个微运营者的报价议价与订单售后 Skill。 |
+| `wechat-device-roster` | 面向个人微信号/个微运营者的设备与登录安全台账 Skill。 |
+| `wechat-followup-reminder` | 面向个人微信号/个微运营者的跟进计划与到期提醒 Skill。 |
+| `wechat-group-sop` | 面向个人微信号/个微运营者的社群运营与活跃诊断 Skill。 |
+| `wechat-handover` | 面向个人微信号/个微运营者的离职交接与账号继承 Skill。 |
+| `wechat-lead-capture` | 面向个人微信号/个微运营者的加人承接与活码分流 Skill。 |
+| `wechat-member-ops` | 面向个人微信号/个微运营者的会员积分与复购运营 Skill。 |
+| `wechat-moments-calendar` | 面向个人微信号/个微运营者的朋友圈人设与内容日历 Skill。 |
+| `wechat-multi-account-ops` | 面向个人微信号/个微多号团队的多号协同与号池健康 Skill。 |
+| `wechat-omnichannel` | 面向个人微信号/个微运营者的公私域链路与渠道归因 Skill。 |
+| `wechat-payment-reconcile` | 面向个人微信号/个微运营者的收款对账与退款核对 Skill。 |
+| `wechat-privacy-guard` | 面向个人微信号/个微运营者的隐私安全与防诈自查 Skill。 |
+| `wechat-team-scorecard` | 面向个人微信号/个微运营者的团队绩效与服务评分 Skill。 |
+| `wechat-team-training` | 面向个人微信号/个微运营者的话术库与新人陪练 Skill。 |
+
 ## 快速开始（安装）
 
 ### skills.sh（通用，一行命令）
