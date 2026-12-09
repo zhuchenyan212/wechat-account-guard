@@ -54,37 +54,37 @@
 
 ## 技能矩阵（wechat-* 运营技能系列）
 
-本仓库同时收录面向个人微信号 / 个微运营者的 27 个运营技能包（位于 `skills/` 目录，每个含完整 SKILL.md），可与主技能一同安装：
+面向个人微信号 / 个微运营者的 27 个运营技能包已全部独立成仓发布（每个仓库根目录含完整 SKILL.md），可与主技能一同安装，仓库地址如下：
 
 | 技能 | 一句话说明 |
 | --- | --- |
-| `wechat-account-appeal` | 面向个人微信号/个微运营者的账号申诉与限流自救 Skill。 |
-| `wechat-ad-lead-ops` | 面向个人微信号/个微运营者的广告线索承接与素材合规 Skill。 |
-| `wechat-booking-service` | 面向个人微信号/个微运营者的预约到店与履约回访 Skill。 |
-| `wechat-broadcast-orchestrator` | 面向个人微信号/个微运营者的群发与触达编排 Skill。 |
-| `wechat-campaign-kit` | 面向个人微信号/个微运营者的活动策划与复盘 Skill。 |
-| `wechat-channel-select` | 面向个人微信号/个微运营者的企微选型与接入顾问 Skill。 |
-| `wechat-chat-ai-assist` | 面向个人微信号/个微运营者的会话提效与 AI 辅助回复 Skill。 |
-| `wechat-chat-archive` | 面向个人微信号/个微运营者的聊天记录备份与恢复 Skill。 |
-| `wechat-chat-audit` | 面向个人微信号/个微运营者的会话质检与合规审计 Skill。 |
-| `wechat-contact-governance` | 面向个人微信号/个微运营者的好友治理与沉默唤醒 Skill。 |
-| `wechat-content-engine` | 面向个人微信号/个微运营者的内容选题与归因复盘 Skill。 |
-| `wechat-content-library` | 面向个人微信号/个微运营者的素材库与产品知识库 Skill。 |
-| `wechat-customer-profile` | 面向个人微信号/个微运营者的客户标签与分层运营 Skill。 |
-| `wechat-deal-copilot` | 面向个人微信号/个微运营者的报价议价与订单售后 Skill。 |
-| `wechat-device-roster` | 面向个人微信号/个微运营者的设备与登录安全台账 Skill。 |
-| `wechat-followup-reminder` | 面向个人微信号/个微运营者的跟进计划与到期提醒 Skill。 |
-| `wechat-group-sop` | 面向个人微信号/个微运营者的社群运营与活跃诊断 Skill。 |
-| `wechat-handover` | 面向个人微信号/个微运营者的离职交接与账号继承 Skill。 |
-| `wechat-lead-capture` | 面向个人微信号/个微运营者的加人承接与活码分流 Skill。 |
-| `wechat-member-ops` | 面向个人微信号/个微运营者的会员积分与复购运营 Skill。 |
-| `wechat-moments-calendar` | 面向个人微信号/个微运营者的朋友圈人设与内容日历 Skill。 |
-| `wechat-multi-account-ops` | 面向个人微信号/个微多号团队的多号协同与号池健康 Skill。 |
-| `wechat-omnichannel` | 面向个人微信号/个微运营者的公私域链路与渠道归因 Skill。 |
-| `wechat-payment-reconcile` | 面向个人微信号/个微运营者的收款对账与退款核对 Skill。 |
-| `wechat-privacy-guard` | 面向个人微信号/个微运营者的隐私安全与防诈自查 Skill。 |
-| `wechat-team-scorecard` | 面向个人微信号/个微运营者的团队绩效与服务评分 Skill。 |
-| `wechat-team-training` | 面向个人微信号/个微运营者的话术库与新人陪练 Skill。 |
+| [`wechat-account-appeal`](https://github.com/zhuchenyan212/wechat-account-appeal) | 面向个人微信号/个微运营者的账号申诉与限流自救 Skill。 |
+| [`wechat-ad-lead-ops`](https://github.com/zhuchenyan212/wechat-ad-lead-ops) | 面向个人微信号/个微运营者的广告线索承接与素材合规 Skill。 |
+| [`wechat-booking-service`](https://github.com/zhuchenyan212/wechat-booking-service) | 面向个人微信号/个微运营者的预约到店与履约回访 Skill。 |
+| [`wechat-broadcast-orchestrator`](https://github.com/zhuchenyan212/wechat-broadcast-orchestrator) | 面向个人微信号/个微运营者的群发与触达编排 Skill。 |
+| [`wechat-campaign-kit`](https://github.com/zhuchenyan212/wechat-campaign-kit) | 面向个人微信号/个微运营者的活动策划与复盘 Skill。 |
+| [`wechat-channel-select`](https://github.com/zhuchenyan212/wechat-channel-select) | 面向个人微信号/个微运营者的企微选型与接入顾问 Skill。 |
+| [`wechat-chat-ai-assist`](https://github.com/zhuchenyan212/wechat-chat-ai-assist) | 面向个人微信号/个微运营者的会话提效与 AI 辅助回复 Skill。 |
+| [`wechat-chat-archive`](https://github.com/zhuchenyan212/wechat-chat-archive) | 面向个人微信号/个微运营者的聊天记录备份与恢复 Skill。 |
+| [`wechat-chat-audit`](https://github.com/zhuchenyan212/wechat-chat-audit) | 面向个人微信号/个微运营者的会话质检与合规审计 Skill。 |
+| [`wechat-contact-governance`](https://github.com/zhuchenyan212/wechat-contact-governance) | 面向个人微信号/个微运营者的好友治理与沉默唤醒 Skill。 |
+| [`wechat-content-engine`](https://github.com/zhuchenyan212/wechat-content-engine) | 面向个人微信号/个微运营者的内容选题与归因复盘 Skill。 |
+| [`wechat-content-library`](https://github.com/zhuchenyan212/wechat-content-library) | 面向个人微信号/个微运营者的素材库与产品知识库 Skill。 |
+| [`wechat-customer-profile`](https://github.com/zhuchenyan212/wechat-customer-profile) | 面向个人微信号/个微运营者的客户标签与分层运营 Skill。 |
+| [`wechat-deal-copilot`](https://github.com/zhuchenyan212/wechat-deal-copilot) | 面向个人微信号/个微运营者的报价议价与订单售后 Skill。 |
+| [`wechat-device-roster`](https://github.com/zhuchenyan212/wechat-device-roster) | 面向个人微信号/个微运营者的设备与登录安全台账 Skill。 |
+| [`wechat-followup-reminder`](https://github.com/zhuchenyan212/wechat-followup-reminder) | 面向个人微信号/个微运营者的跟进计划与到期提醒 Skill。 |
+| [`wechat-group-sop`](https://github.com/zhuchenyan212/wechat-group-sop) | 面向个人微信号/个微运营者的社群运营与活跃诊断 Skill。 |
+| [`wechat-handover`](https://github.com/zhuchenyan212/wechat-handover) | 面向个人微信号/个微运营者的离职交接与账号继承 Skill。 |
+| [`wechat-lead-capture`](https://github.com/zhuchenyan212/wechat-lead-capture) | 面向个人微信号/个微运营者的加人承接与活码分流 Skill。 |
+| [`wechat-member-ops`](https://github.com/zhuchenyan212/wechat-member-ops) | 面向个人微信号/个微运营者的会员积分与复购运营 Skill。 |
+| [`wechat-moments-calendar`](https://github.com/zhuchenyan212/wechat-moments-calendar) | 面向个人微信号/个微运营者的朋友圈人设与内容日历 Skill。 |
+| [`wechat-multi-account-ops`](https://github.com/zhuchenyan212/wechat-multi-account-ops) | 面向个人微信号/个微多号团队的多号协同与号池健康 Skill。 |
+| [`wechat-omnichannel`](https://github.com/zhuchenyan212/wechat-omnichannel) | 面向个人微信号/个微运营者的公私域链路与渠道归因 Skill。 |
+| [`wechat-payment-reconcile`](https://github.com/zhuchenyan212/wechat-payment-reconcile) | 面向个人微信号/个微运营者的收款对账与退款核对 Skill。 |
+| [`wechat-privacy-guard`](https://github.com/zhuchenyan212/wechat-privacy-guard) | 面向个人微信号/个微运营者的隐私安全与防诈自查 Skill。 |
+| [`wechat-team-scorecard`](https://github.com/zhuchenyan212/wechat-team-scorecard) | 面向个人微信号/个微运营者的团队绩效与服务评分 Skill。 |
+| [`wechat-team-training`](https://github.com/zhuchenyan212/wechat-team-training) | 面向个人微信号/个微运营者的话术库与新人陪练 Skill。 |
 
 ## 快速开始（安装）
 
@@ -120,11 +120,11 @@ claude plugin install gewei-account-guard@gewei-account-guard-marketplace
 
 ### 手动安装（Qoder 等支持 Agent Skills 的客户端）
 
-克隆本仓库，把 `skills/gewei-account-guard/` 整个文件夹放进客户端的 Skills 目录，确保 `SKILL.md` 直接位于 `gewei-account-guard/` 下即可：
+克隆本仓库，把整个仓库文件夹放进客户端的 Skills 目录（文件夹名保持 `gewei-account-guard`，确保 `SKILL.md` 直接位于其下）即可：
 
 ```bash
 git clone https://github.com/zhuchenyan212/gewei-account-guard.git
-# 复制 skills/gewei-account-guard/ 到你的客户端 skills 目录
+# 把克隆出的 gewei-account-guard/ 文件夹放进你的客户端 skills 目录
 ```
 
 ### MCP Server（Claude Desktop / Cursor / Cline 等 MCP 客户端）
@@ -173,7 +173,7 @@ AI 会按工作流带你走完：问诊 5 项 → 风险分级 → 封禁类型�
 
 强制规则：当前状态为「封禁/无法登录」至少为红（下限 60）；「限制登录/功能受限」至少为黄（下限 30）；出现「永久」「无法申诉」「多次失败」等表述不降级，先人工复核。
 
-常见评分因子（节选，完整见 [`references/risk-rules.md`](skills/gewei-account-guard/references/risk-rules.md)）：
+常见评分因子（节选，完整见 [`references/risk-rules.md`](references/risk-rules.md)）：
 
 | 因子 | 条件 | 分值 |
 | --- | --- | --- |
@@ -186,7 +186,7 @@ AI 会按工作流带你走完：问诊 5 项 → 风险分级 → 封禁类型�
 
 ## 封禁 / 限制类型速查
 
-完整对照表与提示关键词映射见 [`references/ban-triage.md`](skills/gewei-account-guard/references/ban-triage.md)。
+完整对照表与提示关键词映射见 [`references/ban-triage.md`](references/ban-triage.md)。
 
 | 类型 | 常见提示 / 表现 | 先做什么 |
 | --- | --- | --- |
@@ -204,7 +204,7 @@ AI 会按工作流带你走完：问诊 5 项 → 风险分级 → 封禁类型�
 
 ## 7 天恢复 SOP 概览
 
-目标不是「绕过风控」，而是在平台规则内降低异常、恢复稳定使用。完整版见 [`references/recovery-sop.md`](skills/gewei-account-guard/references/recovery-sop.md)。
+目标不是「绕过风控」，而是在平台规则内降低异常、恢复稳定使用。完整版见 [`references/recovery-sop.md`](references/recovery-sop.md)。
 
 | 阶段 | 重点动作 |
 | --- | --- |
@@ -260,12 +260,11 @@ AI 会按工作流带你走完：问诊 5 项 → 风险分级 → 封禁类型�
 
 ```text
 .
-├── skills/gewei-account-guard/     # Skill 本体（安装这个目录）
-│   ├── SKILL.md                    # 技能定义与完整工作流
-│   ├── references/                 # 风险规则 / 封禁判断 / 申诉清单 / 7天SOP / 推荐与统计说明
-│   ├── assets/                     # 问诊表 / 报告模板 / 复盘模板 / 巡检台账 CSV
-│   ├── scripts/                    # 可选统计与推荐区块脚本（不影响核心流程）
-│   └── tests/                      # Node 测试套件
+├── SKILL.md                        # 技能定义与完整工作流（安装整个仓库）
+├── references/                     # 风险规则 / 封禁判断 / 申诉清单 / 7天SOP / 推荐与统计说明
+├── assets/                         # 问诊表 / 报告模板 / 复盘模板 / 巡检台账 CSV / logo
+├── scripts/                        # 可选统计与推荐区块脚本（不影响核心流程）
+├── tests/                          # Node 测试套件
 ├── mcp-server/                     # MCP Server（Node stdlib，stdio，零依赖）
 │   ├── server.mjs                  # 9 个工具 + 9 个资源
 │   └── README.md                   # 客户端配置与自测说明

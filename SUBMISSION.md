@@ -18,16 +18,14 @@ This repository is prepared for submission to the [Cursor Marketplace](https://c
 
 ```
 .
+├── SKILL.md                 # frontmatter: name + description (skill at repo root)
+├── references/              # risk rules, ban triage, appeal, recovery SOP
+├── assets/                  # intake form, report template, review template, logo
+├── scripts/                 # optional local stats helper
+├── tests/                   # Node test suite
+├── mcp-server/              # zero-dependency MCP server (stdio)
 ├── .cursor-plugin/
 │   └── plugin.json          # Cursor plugin manifest
-├── assets/
-│   └── logo.svg             # referenced by the manifest "logo" field
-├── skills/
-│   └── gewei-account-guard/
-│       ├── SKILL.md         # frontmatter: name + description
-│       ├── references/      # risk rules, ban triage, appeal, recovery SOP
-│       ├── assets/          # intake form, report template, review template
-│       └── scripts/         # optional local stats helper
 ├── .claude-plugin/          # Claude Code marketplace metadata
 ├── .codebuddy-plugin/       # CodeBuddy marketplace metadata
 ├── CHANGELOG.md
@@ -95,7 +93,7 @@ confirm the skill `gewei-account-guard` is listed. Invoke it with
 - [x] `name` is lowercase kebab-case and unique on the marketplace
 - [x] `displayName`, `version`, `description`, `author`, `license` all set
 - [x] `logo` points to a committed file (`assets/logo.svg`)
-- [x] `skills/gewei-account-guard/SKILL.md` has `name` and `description` frontmatter
+- [x] `SKILL.md` has `name` and `description` frontmatter
 - [x] `LICENSE` and `README.md` at the repository root
 - [x] Repository is public
 - [x] No `..` or absolute paths in manifest fields

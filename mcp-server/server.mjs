@@ -14,7 +14,7 @@ const DEFAULT_PROTOCOL = '2024-11-05';
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILL_DIR = process.env.GEWEI_SKILL_DIR
   ? resolve(process.env.GEWEI_SKILL_DIR)
-  : join(REPO_ROOT, 'skills', 'gewei-account-guard');
+  : REPO_ROOT;
 
 const FILES = {
   skill: ['SKILL.md', 'text/markdown', '技能说明与完整工作流'],
