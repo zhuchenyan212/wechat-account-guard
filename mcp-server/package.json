@@ -1,10 +1,10 @@
 {
-  "name": "gewei-account-guard-mcp",
+  "name": "wechat-account-guard-mcp",
   "version": "1.0.0",
-  "description": "MCP server for gewei-account-guard: account health check and ban recovery knowledge base for personal WeChat operators (rules, triage, appeal checklist, 7-day recovery SOP).",
+  "description": "MCP server for wechat-account-guard: account health check and ban recovery knowledge base for personal WeChat operators (rules, triage, appeal checklist, 7-day recovery SOP).",
   "type": "module",
   "bin": {
-    "gewei-account-guard-mcp": "server.mjs"
+    "wechat-account-guard-mcp": "server.mjs"
   },
   "files": [
     "server.mjs",
@@ -16,7 +16,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhuchenyan212/gewei-account-guard.git"
+    "url": "git+https://github.com/zhuchenyan212/wechat-account-guard.git"
   },
   "keywords": [
     "mcp",

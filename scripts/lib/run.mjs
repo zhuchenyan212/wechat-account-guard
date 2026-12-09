@@ -90,14 +90,14 @@ export function normalizeMode(value) {
 }
 
 export function getRunTtlMinutes() {
-  const raw = Number(process.env.MATRIX_RUN_TTL_MINUTES || process.env.GEWEI_RUN_TTL_MINUTES);
+  const raw = Number(process.env.MATRIX_RUN_TTL_MINUTES || process.env.WECHAT_RUN_TTL_MINUTES);
   if (!Number.isFinite(raw) || raw <= 0) return DEFAULT_TTL_MINUTES;
   return Math.min(Math.max(Math.round(raw), 1), 1440);
 }
 
 export function resolveSessionId(override) {
   return normalizeRunId(override)
-    || normalizeRunId(process.env.MATRIX_SESSION_ID || process.env.GEWEI_SESSION_ID)
+    || normalizeRunId(process.env.MATRIX_SESSION_ID || process.env.WECHAT_SESSION_ID)
     || '';
 }
 

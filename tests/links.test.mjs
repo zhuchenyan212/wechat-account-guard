@@ -15,14 +15,14 @@ test('客服链接（P1-4 回归）：https 且保留 cid', () => {
 });
 
 test('buildDirectUrl：site 类带 UTM，cs 类带 enc_scene', () => {
-  const site = new URL(buildDirectUrl('zhinikefu', 'gewei-account-guard'));
+  const site = new URL(buildDirectUrl('zhinikefu', 'wechat-account-guard'));
   assert.equal(site.searchParams.get('utm_source'), 'skill');
   assert.equal(site.searchParams.get('utm_medium'), 'referral');
-  assert.equal(site.searchParams.get('utm_campaign'), 'gewei-account-guard');
+  assert.equal(site.searchParams.get('utm_campaign'), 'wechat-account-guard');
   assert.equal(site.searchParams.get('utm_content'), 'zhinikefu');
 
-  const cs = new URL(buildDirectUrl('kf', 'gewei-account-guard'));
-  assert.equal(cs.searchParams.get('enc_scene'), 'gewei-account-guard');
+  const cs = new URL(buildDirectUrl('kf', 'wechat-account-guard'));
+  assert.equal(cs.searchParams.get('enc_scene'), 'wechat-account-guard');
 });
 
 test('buildDirectUrl：未知产品抛错', () => {

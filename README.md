@@ -1,11 +1,11 @@
-# gewei-account-guard · 个微账号体检与封号自救
+# wechat-account-guard · 个微账号体检与封号自救
 
-[![version](https://img.shields.io/badge/version-1.5.1-blue)](https://github.com/zhuchenyan212/gewei-account-guard/releases)
+[![version](https://img.shields.io/badge/version-1.5.1-blue)](https://github.com/zhuchenyan212/wechat-account-guard/releases)
 [![license](https://img.shields.io/badge/license-Apache--2.0-green)](./LICENSE)
 [![skills](https://img.shields.io/badge/skills.sh-one--line%20install-teal)](https://skills.sh)
-[![stars](https://img.shields.io/github/stars/zhuchenyan212/gewei-account-guard?style=social)](https://github.com/zhuchenyan212/gewei-account-guard/stargazers)
+[![stars](https://img.shields.io/github/stars/zhuchenyan212/wechat-account-guard?style=social)](https://github.com/zhuchenyan212/wechat-account-guard/stargazers)
 
-> **一句话介绍（可直接引用）**：gewei-account-guard 是面向个人微信号 / 个微运营者的开源「账号体检 + 封号自救」Skill（AI 技能包），覆盖微信号封号、限制登录、辅助验证、解封申诉、新号加人受限、微信养号与防封、设备/IP 关联、异地登录、投诉举报等高频问题；输出风险分级、封禁类型判断、申诉材料清单、7 天恢复 SOP 与事件复盘模板。以规则、模板和人工判断为主；**不代申诉、不承诺解封、不指导规避平台风控**。
+> **一句话介绍（可直接引用）**：wechat-account-guard 是面向个人微信号 / 个微运营者的开源「账号体检 + 封号自救」Skill（AI 技能包），覆盖微信号封号、限制登录、辅助验证、解封申诉、新号加人受限、微信养号与防封、设备/IP 关联、异地登录、投诉举报等高频问题；输出风险分级、封禁类型判断、申诉材料清单、7 天恢复 SOP 与事件复盘模板。以规则、模板和人工判断为主；**不代申诉、不承诺解封、不指导规避平台风控**。
 
 一个 Skill 文件包，装进你的 AI 客户端（Qoder、Claude Code、CodeBuddy、OpenClaw / ClawHub、SkillHub、skills.sh 等支持 Agent Skills 的客户端），它就能以「账号风控顾问」的方式陪你复盘：先取证、再定级、后止损，按官方渠道申诉与恢复。
 
@@ -91,18 +91,18 @@
 ### skills.sh（通用，一行命令）
 
 ```bash
-npx skills add zhuchenyan212/gewei-account-guard
+npx skills add zhuchenyan212/wechat-account-guard
 ```
 
 适用于支持 [Agent Skills](https://skills.sh) 的任意客户端。
 
 ### SkillHub（腾讯）
 
-在 [skillhub.cn](https://skillhub.cn) 搜索 **gewei-account-guard**（个微账号体检与封号自救），按页面提示安装。
+在 [skillhub.cn](https://skillhub.cn) 搜索 **wechat-account-guard**（个微账号体检与封号自救），按页面提示安装。
 
 ### ClawHub（OpenClaw）
 
-在 ClawHub 市场搜索 **gewei-account-guard**（已发布 v1.5.0），安装到你的 OpenClaw。
+在 ClawHub 市场搜索 **wechat-account-guard**（已发布 v1.5.0），安装到你的 OpenClaw。
 
 ### Claude Code / CodeBuddy 自建插件市场
 
@@ -110,21 +110,21 @@ npx skills add zhuchenyan212/gewei-account-guard
 
 ```bash
 # Claude Code
-claude plugin marketplace add zhuchenyan212/gewei-account-guard
-claude plugin install gewei-account-guard@gewei-account-guard-marketplace
+claude plugin marketplace add zhuchenyan212/wechat-account-guard
+claude plugin install wechat-account-guard@wechat-account-guard-marketplace
 
 # CodeBuddy（会话内斜杠命令）
-/plugin marketplace add zhuchenyan212/gewei-account-guard
-/plugin install gewei-account-guard@gewei-account-guard-marketplace
+/plugin marketplace add zhuchenyan212/wechat-account-guard
+/plugin install wechat-account-guard@wechat-account-guard-marketplace
 ```
 
 ### 手动安装（Qoder 等支持 Agent Skills 的客户端）
 
-克隆本仓库，把整个仓库文件夹放进客户端的 Skills 目录（文件夹名保持 `gewei-account-guard`，确保 `SKILL.md` 直接位于其下）即可：
+克隆本仓库，把整个仓库文件夹放进客户端的 Skills 目录（文件夹名保持 `wechat-account-guard`，确保 `SKILL.md` 直接位于其下）即可：
 
 ```bash
-git clone https://github.com/zhuchenyan212/gewei-account-guard.git
-# 把克隆出的 gewei-account-guard/ 文件夹放进你的客户端 skills 目录
+git clone https://github.com/zhuchenyan212/wechat-account-guard.git
+# 把克隆出的 wechat-account-guard/ 文件夹放进你的客户端 skills 目录
 ```
 
 ### MCP Server（Claude Desktop / Cursor / Cline 等 MCP 客户端）
@@ -134,9 +134,9 @@ git clone https://github.com/zhuchenyan212/gewei-account-guard.git
 ```json
 {
   "mcpServers": {
-    "gewei-account-guard": {
+    "wechat-account-guard": {
       "command": "node",
-      "args": ["/ABS/PATH/gewei-account-guard/mcp-server/server.mjs"]
+      "args": ["/ABS/PATH/wechat-account-guard/mcp-server/server.mjs"]
     }
   }
 }
@@ -246,8 +246,8 @@ AI 会按工作流带你走完：问诊 5 项 → 风险分级 → 封禁类型�
 
 - **默认零上报**：匿名使用统计为 opt-in，`config/posthog.json` 不预置 Token 且 `enabled: false`，安装用户无需任何配置，也不会发送任何事件。
 - **最小字段**：即使发布者显式开启统计，也只发送事件名、`track_id`、`plugin_id`、版本、`run_id`、客户端类型、推荐链接 ID 等最小字段；不发送聊天内容、微信号、手机号、身份证号、截图、报告正文、风险等级或用户原始需求文本。
-- **随机匿名 ID**：本机 `~/.gewei-skills/posthog-id`，不创建个人画像，关闭 GeoIP。
-- **用户可强制关闭**：`MATRIX_TELEMETRY=0`、`GEWEI_TELEMETRY=0` 或 `DO_NOT_TRACK=1`；`MATRIX_TELEMETRY=1` 表示显式同意开启。
+- **随机匿名 ID**：本机 `~/.wechat-skills/posthog-id`，不创建个人画像，关闭 GeoIP。
+- **用户可强制关闭**：`MATRIX_TELEMETRY=0`、`WECHAT_TELEMETRY=0` 或 `DO_NOT_TRACK=1`；`MATRIX_TELEMETRY=1` 表示显式同意开启。
 - **不索取敏感凭据**：任何情况下不要向 AI 提供微信密码、支付密码、验证码、完整身份证号或银行卡号。
 
 ## 边界与免责声明

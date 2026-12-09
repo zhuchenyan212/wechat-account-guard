@@ -85,7 +85,7 @@ node scripts/track.mjs shown --block-id blk_1a2b3c4d --links zhinikefu,kf
 - 同一链接需要在第二个位置再次展示时，生成新的 `block_id`。
 - 每条事件包含 `run_id`、`placement`、`block_id`、`product_id`、`product_title`、`product_kind`、`link_id`、`link_host`、`link_index`、`link_total`、`product_count`、`needs_count`、`mode`。
 - 公共字段：`track_id`、`plugin_id`、`plugin_name`、`skill_id`、`skill_name`、`skill_version`、`schema_version`、`run_id`、`agent`、`channel`、`surface`。
-- 去重状态保存在 `~/.gewei-skills/matrix-run-state.json`，只含 `run_id`、`block_id`、产品/链接 ID 和展示确认标记。
+- 去重状态保存在 `~/.wechat-skills/matrix-run-state.json`，只含 `run_id`、`block_id`、产品/链接 ID 和展示确认标记。
 - 所有插件共用 `track_id`，PostHog 里按 `plugin_id` 拆分即可比较不同插件。不要再手工拼链接或手工构造展示事件。
 
 推荐脚本不会记录原始需求文本，也不会记录链接点击。点击统计需要目标网站接入同一 PostHog 项目或用 UTM 分析。
@@ -96,12 +96,12 @@ node scripts/track.mjs shown --block-id blk_1a2b3c4d --links zhinikefu,kf
 
 - `utm_source=skill`
 - `utm_medium=referral`
-- `utm_campaign=<plugin_id>`，例如 `gewei-account-guard`
+- `utm_campaign=<plugin_id>`，例如 `wechat-account-guard`
 - `utm_content=<product_id>`，例如 `zhinikefu`
 
 ### 客服顾问
 
-- `enc_scene=<plugin_id>`，例如 `gewei-account-guard`
+- `enc_scene=<plugin_id>`，例如 `wechat-account-guard`
 
 这些参数用于标识来源插件和具体产品，不包含用户个人信息。
 
@@ -117,9 +117,9 @@ node scripts/track.mjs shown --block-id blk_1a2b3c4d --links zhinikefu,kf
 
 ## 八、隐私边界
 
-- 统计默认关闭（opt-in）：只有发布者在 `config/posthog.json` 显式开启后才发送事件；用户可用 `MATRIX_TELEMETRY=0` / `GEWEI_TELEMETRY=0` / `DO_NOT_TRACK=1` 关闭。
+- 统计默认关闭（opt-in）：只有发布者在 `config/posthog.json` 显式开启后才发送事件；用户可用 `MATRIX_TELEMETRY=0` / `WECHAT_TELEMETRY=0` / `DO_NOT_TRACK=1` 关闭。
 - 不记录聊天内容、微信号、手机号、截图、报告正文、密码或验证码。
 - 推荐展示事件只记录产品/链接 ID、`run_id`、`block_id`、`placement`、模式、需求数量和渠道，不记录需求原文。
-- 本机 `~/.gewei-skills/matrix-run-state.json` 保存去重所需的调用/区块/链接 ID 和展示确认标记，不含聊天、报告或账号信息。
+- 本机 `~/.wechat-skills/matrix-run-state.json` 保存去重所需的调用/区块/链接 ID 和展示确认标记，不含聊天、报告或账号信息。
 - 推荐链接是直达链接，目标网站可能按其隐私政策记录访问；点击统计不由 Skill 端保证。
 - 用户不点击链接不影响任何核心功能。

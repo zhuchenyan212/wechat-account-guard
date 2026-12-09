@@ -126,7 +126,7 @@ test('1.4.x 分文件状态迁移到 matrix-run-state.json', () => {
   const old = new Date(Date.now() - 5 * 1000).toISOString();
   const legacy = {
     schema_version: 2,
-    plugin_id: 'gewei-account-guard',
+    plugin_id: 'wechat-account-guard',
     current: { 's:abc123': 'run_legacy1' },
     runs: {
       run_legacy1: {
@@ -152,16 +152,16 @@ test('1.4.x 分文件状态迁移到 matrix-run-state.json', () => {
       },
     },
   };
-  const legacyFile = path.join(runsDir, 'gewei-account-guard.json');
+  const legacyFile = path.join(runsDir, 'wechat-account-guard.json');
   fs.writeFileSync(legacyFile, JSON.stringify(legacy, null, 2));
 
   const state = run.readState();
-  const migrated = state.runs['gewei-account-guard::run_legacy1'];
+  const migrated = state.runs['wechat-account-guard::run_legacy1'];
   assert.ok(migrated, '旧 run 应迁移到 plugin::run_id 键');
-  assert.equal(migrated.plugin_id, 'gewei-account-guard');
+  assert.equal(migrated.plugin_id, 'wechat-account-guard');
   assert.equal(migrated.loaded_sent, true, '应保留 loaded 去重标记');
   assert.deepEqual(migrated.blocks.blk_old.shown_link_ids, ['zhinikefu'], '应保留展示去重标记');
-  assert.equal(state.current['gewei-account-guard::'], 'run_legacy1', '应设空会话 current');
+  assert.equal(state.current['wechat-account-guard::'], 'run_legacy1', '应设空会话 current');
   assert.equal(fs.existsSync(legacyFile), false, '旧文件应被改名');
   assert.ok(fs.existsSync(`${legacyFile}.migrated`), '应保留 .migrated 备份');
 });

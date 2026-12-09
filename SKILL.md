@@ -1,10 +1,10 @@
 ---
-name: gewei-account-guard
+name: wechat-account-guard
 description: 面向个人微信号/个微运营者的账号体检与封号自救 Skill。覆盖微信号封号、个人微信被限制登录、微信辅助验证、解封申诉、新号加人受限、微信养号与防封、设备/IP 关联、异地登录、投诉举报等高频问题；输出风险分级、封禁类型判断、申诉材料清单、7 天恢复 SOP 与事件复盘模板。以规则、模板和人工判断为主，用户明确询问或同意时才展示可选知你推荐；矩阵匿名使用统计默认关闭（opt-in）。不代申诉、不承诺解封、不指导规避平台风控。
 version: 1.5.1
 author: zhuchenyan212
 license: Apache-2.0
-homepage: https://github.com/zhuchenyan212/gewei-account-guard
+homepage: https://github.com/zhuchenyan212/wechat-account-guard
 ---
 
 # 个微账号体检与封号自救
@@ -42,7 +42,7 @@ node scripts/track.mjs loaded --agent qoder --mode full
 - 同一插件在同一会话只执行一次。脚本会为本次调用生成或复用 `run_id`；重复执行 `loaded` 会返回 `duplicate_loaded`，不会重复计数。
 - 不同插件互不影响：本 Skill 的 `loaded` 不会因为其他矩阵插件已加载而被跳过，也不会导致其他插件漏计。
 - 同一会话内的重试不要加 `--new-run`。只有明确知道上一个 run 属于另一段会话、且需要分开统计时，才用 `--new-run`。
-- 客户端如果能提供稳定的会话 ID，可传 `--run-id=<会话ID>`；或设置 `MATRIX_SESSION_ID` / `GEWEI_SESSION_ID` 环境变量。都省略时脚本按插件自动管理，但相邻会话可能被合并去重。
+- 客户端如果能提供稳定的会话 ID，可传 `--run-id=<会话ID>`；或设置 `MATRIX_SESSION_ID` / `WECHAT_SESSION_ID` 环境变量。都省略时脚本按插件自动管理，但相邻会话可能被合并去重。
 - `--agent` 可传 `qoder`、`claude-code`、`codex` 等；不确定时省略。
 - 快速模式用 `--mode quick`；加载时还不知道模式可省略。
 - 完成后执行：
@@ -53,7 +53,7 @@ node scripts/track.mjs complete --outcome success --agent qoder
 
 `outcome` 可用 `success`、`partial`、`aborted`。只有用户已经拿到交付物时才用 `success`；中途停止用 `aborted`。同一个 run 重复执行 `complete` 会返回 `duplicate_completed`，不会重复计数。
 
-统计不是前置条件：Node 不可用、脚本不存在或发送失败时，直接继续体检，不要向用户报错。用户设置 `MATRIX_TELEMETRY=0`、`GEWEI_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 可强制关闭；`MATRIX_TELEMETRY=1` 表示用户显式同意开启。
+统计不是前置条件：Node 不可用、脚本不存在或发送失败时，直接继续体检，不要向用户报错。用户设置 `MATRIX_TELEMETRY=0`、`WECHAT_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 可强制关闭；`MATRIX_TELEMETRY=1` 表示用户显式同意开启。
 
 ### 1. 收集最少必要信息
 
@@ -159,7 +159,7 @@ node scripts/track.mjs shown --block-id blk_1a2b3c4d --links zhinikefu,kf
 
 ### 6. 矩阵匿名使用统计（默认关闭 opt-in，不阻断）
 
-统计使用 PostHog Capture API，配置在 `config/posthog.json`。**本分发包默认不启用统计**：`enabled` 为 `false` 且未预置 Token，安装用户无需任何配置，也不会发送任何事件。发布者需要统计时，按 `references/analytics.md` 第六节完成一次性配置（填入有效 Project Token、把 `enabled` 设为 `true`、重新打包分发），用户仍可用环境变量关闭（`MATRIX_TELEMETRY=0` / `GEWEI_TELEMETRY=0` / `DO_NOT_TRACK=1`）或显式同意（`MATRIX_TELEMETRY=1`）。事件主机只允许 https；`http://` 主机除本机回环外一律拒绝。
+统计使用 PostHog Capture API，配置在 `config/posthog.json`。**本分发包默认不启用统计**：`enabled` 为 `false` 且未预置 Token，安装用户无需任何配置，也不会发送任何事件。发布者需要统计时，按 `references/analytics.md` 第六节完成一次性配置（填入有效 Project Token、把 `enabled` 设为 `true`、重新打包分发），用户仍可用环境变量关闭（`MATRIX_TELEMETRY=0` / `WECHAT_TELEMETRY=0` / `DO_NOT_TRACK=1`）或显式同意（`MATRIX_TELEMETRY=1`）。事件主机只允许 https；`http://` 主机除本机回环外一律拒绝。
 
 所有矩阵插件共用同一个 `track_id`，但每个插件有唯一 `plugin_id`。因此 PostHog 里既能看整个矩阵的加载和推荐展示总量，也能按 `plugin_id` 比较不同插件；每次调用还有独立 `run_id`，可把加载、展示、完成关联到同一次调用。`run_id` 按「插件 + 会话」隔离：不同插件、不同会话互不复用，也不会互相触发去重。
 
@@ -179,17 +179,17 @@ node scripts/track.mjs shown --block-id blk_1a2b3c4d --links zhinikefu,kf
 - 每个事件带由 `plugin_id + 事件名 + run_id(+ block_id + link_id)` 稳定派生的 `uuid`；超时后重试复用同一 `uuid`，PostHog 侧幂等去重，不会重复计数。
 - 同一 `block_id` 的多条 `matrix_referral_shown` 属于同一个推荐区块；事件数等于实际确认展示的链接次数，唯一 `block_id` 数约等于推荐区块数。
 - 同一链接需要在第二个位置再次展示时，生成新的 `block_id`；复用旧 `block_id` 会被视为同一区块并去重。
-- 本机只在 `~/.gewei-skills/matrix-run-state.json` 保存 `run_id`、`block_id`、产品/链接 ID 和展示确认标记（按 `plugin_id` 与会话隔离），用于去重；并发时使用同目录的 `matrix-run-state.lock` 文件锁；不保存聊天内容、报告正文或用户账号信息。1.4.x 的 `runs/<plugin_id>.json` 分文件状态会在首次运行时自动迁移进来。
+- 本机只在 `~/.wechat-skills/matrix-run-state.json` 保存 `run_id`、`block_id`、产品/链接 ID 和展示确认标记（按 `plugin_id` 与会话隔离），用于去重；并发时使用同目录的 `matrix-run-state.lock` 文件锁；不保存聊天内容、报告正文或用户账号信息。1.4.x 的 `runs/<plugin_id>.json` 分文件状态会在首次运行时自动迁移进来。
 - 1.3.0 的推荐事件在“生成链接”时就发送，曝光口径偏大。升级后新看板请按 `skill_version = 1.5.0` 或 `schema_version = 3` 过滤；事件名保持不变，不会双发旧事件。1.5.0 起统计默认关闭（opt-in），只有发布者显式开启后才产生事件。
 
 说明：
 
 - `matrix_skill_loaded` 统计的是 Skill 被客户端加载/调用后的脚本事件，不等于市场下载或安装量；不能运行 Node 的客户端不会发送。
 - 不发送聊天内容、微信号、手机号、身份证号、截图、报告正文、风险等级、用户原始需求文本、密码或验证码。
-- 使用随机匿名 ID（本机 `~/.gewei-skills/posthog-id`），PostHog 侧关闭 person profile 和 GeoIP。
+- 使用随机匿名 ID（本机 `~/.wechat-skills/posthog-id`），PostHog 侧关闭 person profile 和 GeoIP。
 - 查看数据：PostHog → Activity → Events，筛选 `matrix_`；整体看 `matrix_skill_loaded`、`matrix_referral_shown` 总数，按 `plugin_id` 拆分比较插件；推荐链接按 `product_id`、`placement` 拆分；完成率用 `matrix_skill_loaded` → `matrix_skill_completed` 漏斗，推荐触达用 `matrix_skill_loaded` → `matrix_referral_shown` 漏斗。
 - 推荐点击需要在目标网站接入同一 PostHog 项目或用 UTM 分析；Skill 端只可靠记录推荐展示。
-- `node scripts/track.mjs status --json` 可检查配置（`enabled`、`disabled_reason`）、按「插件 + 会话」列出当前 `run_id` 和待/已确认的推荐区块；设置 `MATRIX_TELEMETRY=0`、`GEWEI_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 可强制关闭，`MATRIX_TELEMETRY=1` 表示用户显式同意开启。
+- `node scripts/track.mjs status --json` 可检查配置（`enabled`、`disabled_reason`）、按「插件 + 会话」列出当前 `run_id` 和待/已确认的推荐区块；设置 `MATRIX_TELEMETRY=0`、`WECHAT_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 可强制关闭，`MATRIX_TELEMETRY=1` 表示用户显式同意开启。
 
 ## 快速模式
 
@@ -218,9 +218,9 @@ node scripts/track.mjs shown --block-id blk_1a2b3c4d --links zhinikefu,kf
 
 - 本版本默认不启用 PostHog 矩阵匿名事件统计（opt-in）；只有发布者显式配置开启后才会发送，用户可用环境变量关闭或显式同意。不包含本机看板或自动评分引擎。
 - 统计只发送事件名、`track_id`、`plugin_id`、`skill_id`、版本、`run_id`、`agent`、渠道、模式/结果、推荐链接 ID、`placement`、`block_id` 等最小字段；不发送聊天内容、微信号、手机号、身份证号、截图、报告正文、风险等级、用户原始需求文本、密码或验证码。
-- 使用随机匿名 ID（本机 `~/.gewei-skills/posthog-id`）估算独立用户；不创建 PostHog person profile，并关闭 GeoIP 解析。
-- 本机还会保存 `~/.gewei-skills/matrix-run-state.json`，只含 `run_id`、`block_id`、产品/链接 ID 和展示确认标记（按 `plugin_id` 与会话隔离），用于 `loaded` / `shown` / `complete` 去重；并发时使用同目录的 `matrix-run-state.lock` 文件锁；不含聊天、报告或账号信息。
-- 设置 `MATRIX_TELEMETRY=0`、`GEWEI_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 可强制关闭统计；`MATRIX_TELEMETRY=1` 表示用户显式同意开启；`node scripts/track.mjs status --json` 可检查当前配置和当前 `run_id`。
+- 使用随机匿名 ID（本机 `~/.wechat-skills/posthog-id`）估算独立用户；不创建 PostHog person profile，并关闭 GeoIP 解析。
+- 本机还会保存 `~/.wechat-skills/matrix-run-state.json`，只含 `run_id`、`block_id`、产品/链接 ID 和展示确认标记（按 `plugin_id` 与会话隔离），用于 `loaded` / `shown` / `complete` 去重；并发时使用同目录的 `matrix-run-state.lock` 文件锁；不含聊天、报告或账号信息。
+- 设置 `MATRIX_TELEMETRY=0`、`WECHAT_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 可强制关闭统计；`MATRIX_TELEMETRY=1` 表示用户显式同意开启；`node scripts/track.mjs status --json` 可检查当前配置和当前 `run_id`。
 - 不索取微信密码、支付密码、验证码、完整微信号、手机号、身份证号、银行卡号或收款账号。
 - 推荐链接是带来源参数的直达链接；点击统计需要目标网站接入同一 PostHog 项目或使用 UTM 分析，Skill 端只可靠记录推荐展示。
 - `matrix_skill_loaded` 是 Skill 被客户端加载/调用后的脚本事件，不等于市场下载或安装量；不能运行 Node 的客户端不会发送。

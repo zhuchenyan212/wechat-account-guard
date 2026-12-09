@@ -40,7 +40,7 @@ function isOptOutValue(value) {
 
 export function isTelemetryOptedOut() {
   if (isOptOutValue(process.env.MATRIX_TELEMETRY)) return true;
-  if (isOptOutValue(process.env.GEWEI_TELEMETRY)) return true;
+  if (isOptOutValue(process.env.WECHAT_TELEMETRY)) return true;
   const dnt = String(process.env.DO_NOT_TRACK || '').trim().toLowerCase();
   return dnt === '1' || dnt === 'true';
 }
@@ -50,7 +50,7 @@ export function isTelemetryExplicitlyEnabled() {
   return ['1', 'true', 'on', 'yes', 'enabled'].includes(
     String(process.env.MATRIX_TELEMETRY || '').trim().toLowerCase(),
   ) || ['1', 'true', 'on', 'yes', 'enabled'].includes(
-    String(process.env.GEWEI_TELEMETRY || '').trim().toLowerCase(),
+    String(process.env.WECHAT_TELEMETRY || '').trim().toLowerCase(),
   );
 }
 
@@ -77,14 +77,14 @@ function loadConfig() {
   const file = readJson(CONFIG_PATH) || {};
   const token = String(
     process.env.MATRIX_POSTHOG_KEY
-      || process.env.GEWEI_POSTHOG_KEY
+      || process.env.WECHAT_POSTHOG_KEY
       || process.env.POSTHOG_PROJECT_TOKEN
       || file.projectToken
       || '',
   ).trim();
   const host = normalizeHost(
     process.env.MATRIX_POSTHOG_HOST
-      || process.env.GEWEI_POSTHOG_HOST
+      || process.env.WECHAT_POSTHOG_HOST
       || process.env.POSTHOG_HOST
       || file.host
       || DEFAULT_HOST,
@@ -108,7 +108,7 @@ function loadConfig() {
 
 export function normalizeChannel(value) {
   const channel = String(
-    value || process.env.MATRIX_CHANNEL || process.env.GEWEI_CHANNEL || 'unknown',
+    value || process.env.MATRIX_CHANNEL || process.env.WECHAT_CHANNEL || 'unknown',
   ).trim().toLowerCase();
   return /^[a-z0-9][a-z0-9_-]{0,39}$/.test(channel) ? channel : 'unknown';
 }
@@ -120,7 +120,7 @@ export function normalizeSurface(value, fallback = 'agent-skill') {
 
 export function normalizeAgent(value) {
   const agent = String(
-    value || process.env.MATRIX_AGENT || process.env.GEWEI_AGENT || 'unknown',
+    value || process.env.MATRIX_AGENT || process.env.WECHAT_AGENT || 'unknown',
   ).trim().toLowerCase();
   return /^[a-z0-9][a-z0-9_-]{0,39}$/.test(agent) ? agent : 'unknown';
 }
@@ -332,7 +332,7 @@ export async function trackEvent(event, properties = {}, options = {}) {
 
   if (
     process.env.MATRIX_TELEMETRY_DEBUG === '1'
-    || process.env.GEWEI_TELEMETRY_DEBUG === '1'
+    || process.env.WECHAT_TELEMETRY_DEBUG === '1'
   ) {
     const detail = result.status ? ` status=${result.status}` : '';
     const error = result.error ? ` error=${result.error}` : '';

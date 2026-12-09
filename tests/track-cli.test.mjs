@@ -61,11 +61,11 @@ function enabledConfig() {
 function childEnv(stateDir, configPath, extra = {}) {
   const env = { ...process.env };
   for (const key of [
-    'MATRIX_TELEMETRY', 'GEWEI_TELEMETRY', 'DO_NOT_TRACK',
-    'MATRIX_POSTHOG_HOST', 'GEWEI_POSTHOG_HOST', 'POSTHOG_HOST',
-    'MATRIX_POSTHOG_KEY', 'GEWEI_POSTHOG_KEY', 'POSTHOG_PROJECT_TOKEN',
+    'MATRIX_TELEMETRY', 'WECHAT_TELEMETRY', 'DO_NOT_TRACK',
+    'MATRIX_POSTHOG_HOST', 'WECHAT_POSTHOG_HOST', 'POSTHOG_HOST',
+    'MATRIX_POSTHOG_KEY', 'WECHAT_POSTHOG_KEY', 'POSTHOG_PROJECT_TOKEN',
     'MATRIX_LOCK_WAIT_MS', 'MATRIX_LOCK_STALE_MS', 'MATRIX_RUN_TTL_MINUTES',
-    'MATRIX_STATE_DIR', 'GEWEI_STATE_DIR', 'MATRIX_CONFIG',
+    'MATRIX_STATE_DIR', 'WECHAT_STATE_DIR', 'MATRIX_CONFIG',
   ]) delete env[key];
   return { ...env, MATRIX_STATE_DIR: stateDir, MATRIX_CONFIG: configPath, ...extra };
 }
@@ -126,7 +126,7 @@ await test('track.mjs / recommend.mjs CLI 集成（mock PostHog）', async (t) =
     assert.equal(events.length, 1, 'loaded 应只发送一次');
     const event = events[0];
     assert.equal(event.event, 'matrix_skill_loaded');
-    assert.equal(event.properties.plugin_id, 'gewei-account-guard');
+    assert.equal(event.properties.plugin_id, 'wechat-account-guard');
     assert.equal(event.properties.mode, 'full');
     assert.match(event.distinct_id, /^anon_[0-9a-f-]{36}$/);
     assert.ok(event.uuid, '事件应带稳定 uuid');

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// gewei-account-guard MCP server: stdio JSON-RPC, Node stdlib only.
+// wechat-account-guard MCP server: stdio JSON-RPC, Node stdlib only.
 // Serves the skill's rules and templates as MCP tools and resources.
 
 import { readFileSync } from 'node:fs';
@@ -7,13 +7,13 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
 
-const SERVER_NAME = 'gewei-account-guard-mcp';
+const SERVER_NAME = 'wechat-account-guard-mcp';
 const SERVER_VERSION = '1.0.0';
 const DEFAULT_PROTOCOL = '2024-11-05';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const SKILL_DIR = process.env.GEWEI_SKILL_DIR
-  ? resolve(process.env.GEWEI_SKILL_DIR)
+const SKILL_DIR = process.env.WECHAT_SKILL_DIR
+  ? resolve(process.env.WECHAT_SKILL_DIR)
   : REPO_ROOT;
 
 const FILES = {
@@ -274,7 +274,7 @@ function callTool(name, args) {
 
 function listResources() {
   return Object.entries(FILES).map(([key, [rel, mime, desc]]) => ({
-    uri: `gewei://${key}`,
+    uri: `wechat://${key}`,
     name: key,
     title: desc,
     mimeType: mime,
@@ -283,7 +283,7 @@ function listResources() {
 }
 
 function readResource(uri) {
-  const key = uri.startsWith('gewei://') ? uri.slice('gewei://'.length) : '';
+  const key = uri.startsWith('wechat://') ? uri.slice('wechat://'.length) : '';
   if (!FILES[key]) throw new Error(`未知资源: ${uri}`);
   const [rel, mime] = FILES[key];
   return { contents: [{ uri, mimeType: mime, text: readText(key) }] };

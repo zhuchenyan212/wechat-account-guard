@@ -6,13 +6,13 @@ This repository is prepared for submission to the [Cursor Marketplace](https://c
 
 | Field | Value |
 |---|---|
-| Plugin name | `gewei-account-guard` |
+| Plugin name | `wechat-account-guard` |
 | Display name | 个微账号体检与封号自救 |
 | Version | 1.5.1 |
 | License | Apache-2.0 |
 | Manifest | `.cursor-plugin/plugin.json` |
 | Logo | `assets/logo.svg` |
-| Repository | https://github.com/zhuchenyan212/gewei-account-guard |
+| Repository | https://github.com/zhuchenyan212/wechat-account-guard |
 
 ## Repository layout
 
@@ -73,12 +73,12 @@ with `enabled: false`); no chat content, WeChat ID, or phone number is ever sent
 
 ```bash
 mkdir -p ~/.cursor/plugins/local
-cp -r . ~/.cursor/plugins/local/gewei-account-guard
+cp -r . ~/.cursor/plugins/local/wechat-account-guard
 ```
 
 Restart Cursor (or run **Developer: Reload Window**), open **Customize**, and
-confirm the skill `gewei-account-guard` is listed. Invoke it with
-`/gewei-account-guard` in chat.
+confirm the skill `wechat-account-guard` is listed. Invoke it with
+`/wechat-account-guard` in chat.
 
 ## Submission steps
 

@@ -1,10 +1,10 @@
-# gewei-account-guard MCP Server
+# wechat-account-guard MCP Server
 
-面向个人微信号 / 个微运营者的「账号体检 + 封号自救」知识库 MCP Server。把 gewei-account-guard Skill 的规则与模板（风险分级、封禁类型判断、申诉材料清单、7 天恢复 SOP、报告/复盘模板、巡检台账）以 MCP 工具和资源的形式提供给任意 MCP 客户端（Claude Desktop、Cursor、Claude Code、Cline、Windsurf 等）。
+面向个人微信号 / 个微运营者的「账号体检 + 封号自救」知识库 MCP Server。把 wechat-account-guard Skill 的规则与模板（风险分级、封禁类型判断、申诉材料清单、7 天恢复 SOP、报告/复盘模板、巡检台账）以 MCP 工具和资源的形式提供给任意 MCP 客户端（Claude Desktop、Cursor、Claude Code、Cline、Windsurf 等）。
 
 - 零依赖：仅用 Node.js 标准库（Node 18+），stdio 传输
 - 只读：不采集、不上报、不写文件；不代申诉、不承诺解封
-- 数据来源：本仓库 `skills/gewei-account-guard/` 下的 Markdown / CSV 文档
+- 数据来源：本仓库 `skills/wechat-account-guard/` 下的 Markdown / CSV 文档
 
 ## 运行
 
@@ -21,9 +21,9 @@ Claude Desktop（`claude_desktop_config.json`）或 Cursor（`.cursor/mcp.json`�
 ```json
 {
   "mcpServers": {
-    "gewei-account-guard": {
+    "wechat-account-guard": {
       "command": "node",
-      "args": ["/ABS/PATH/gewei-account-guard/mcp-server/server.mjs"]
+      "args": ["/ABS/PATH/wechat-account-guard/mcp-server/server.mjs"]
     }
   }
 }
@@ -32,10 +32,10 @@ Claude Desktop（`claude_desktop_config.json`）或 Cursor（`.cursor/mcp.json`�
 Claude Code：
 
 ```bash
-claude mcp add gewei-account-guard -- node /ABS/PATH/gewei-account-guard/mcp-server/server.mjs
+claude mcp add wechat-account-guard -- node /ABS/PATH/wechat-account-guard/mcp-server/server.mjs
 ```
 
-可选环境变量：`GEWEI_SKILL_DIR` 指定 Skill 数据目录（默认 `../skills/gewei-account-guard`）。
+可选环境变量：`WECHAT_SKILL_DIR` 指定 Skill 数据目录（默认 `../skills/wechat-account-guard`）。
 
 ## 工具
 
@@ -53,7 +53,7 @@ claude mcp add gewei-account-guard -- node /ABS/PATH/gewei-account-guard/mcp-ser
 
 ## 资源
 
-`resources/list` 暴露 `gewei://<key>`（`skill`、`risk_rules`、`ban_triage`、`appeal_checklist`、`recovery_sop`、`intake_form`、`report_template`、`incident_review`、`health_check_csv`），可直接读取原文。
+`resources/list` 暴露 `wechat://<key>`（`skill`、`risk_rules`、`ban_triage`、`appeal_checklist`、`recovery_sop`、`intake_form`、`report_template`、`incident_review`、`health_check_csv`），可直接读取原文。
 
 ## 自测
 

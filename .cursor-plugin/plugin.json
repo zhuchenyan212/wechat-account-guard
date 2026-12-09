@@ -1,5 +1,5 @@
 {
-  "name": "gewei-account-guard",
+  "name": "wechat-account-guard",
   "displayName": "个微账号体检与封号自救",
   "version": "1.5.1",
   "description": "Personal WeChat account health check and ban self-rescue skill: risk grading, ban-type triage, appeal-material checklists, a 7-day recovery SOP, and an incident review template.",
@@ -9,8 +9,8 @@
   "publisher": "zhuchenyan212",
   "license": "Apache-2.0",
   "logo": "assets/logo.svg",
-  "homepage": "https://github.com/zhuchenyan212/gewei-account-guard",
-  "repository": "https://github.com/zhuchenyan212/gewei-account-guard",
+  "homepage": "https://github.com/zhuchenyan212/wechat-account-guard",
+  "repository": "https://github.com/zhuchenyan212/wechat-account-guard",
   "keywords": [
     "wechat",
     "account-risk",
